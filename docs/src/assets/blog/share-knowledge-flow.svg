@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+  <rect width="1080" height="440" rx="12" fill="#17181c"/>
+  <g font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" fill="#ffffff">
+    <rect x="30" y="60" width="310" height="320" rx="10" fill="#26272d"/>
+    <text x="54" y="100" font-size="22" font-weight="700">Owner repository</text>
+    <text x="54" y="130" font-size="17" fill="#d4d4d8">Source of truth of the bundle</text>
+    <rect x="385" y="160" width="310" height="120" rx="10" fill="#26272d"/>
+    <text x="409" y="200" font-size="22" font-weight="700">OCI registry</text>
+    <text x="409" y="230" font-size="17" fill="#d4d4d8">Versioned, content-addressed</text>
+    <text x="54" y="420" font-size="15" fill="#a1a1aa">1. Write and review</text>
+    <text x="409" y="420" font-size="15" fill="#a1a1aa">2. Publish once</text>
+    <text x="760" y="420" font-size="15" fill="#a1a1aa">3. Install everywhere, pinned</text>
+  </g>
+  <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#a5b4fc">
+    <text x="54" y="180">wiki/index.md</text>
+    <text x="54" y="220">okfpm validate --strict</text>
+    <text x="54" y="260">verified: human:&lt;id&gt;</text>
+    <text x="54" y="300">okfpm push</text>
+    <text x="54" y="324">  --require-reviewed</text>
+    <text x="409" y="262">ghcr.io/acme/wiki:1.4.0</text>
+  </g>
+  <g font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+    <rect x="740" y="40" width="310" height="104" rx="10" fill="#26272d"/>
+    <rect x="740" y="168" width="310" height="104" rx="10" fill="#26272d"/>
+    <rect x="740" y="296" width="310" height="104" rx="10" fill="#26272d"/>
+    <text x="764" y="76" font-size="19" font-weight="700" fill="#ffffff">Service repository</text>
+    <text x="764" y="204" font-size="19" font-weight="700" fill="#ffffff">Platform repository</text>
+    <text x="764" y="332" font-size="19" font-weight="700" fill="#ffffff">Data repository</text>
+  </g>
+  <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#a5b4fc">
+    <text x="764" y="106">.okf/okfpm.lock</text>
+    <text x="764" y="128">agents read .okf/index.md</text>
+    <text x="764" y="234">.okf/okfpm.lock</text>
+    <text x="764" y="256">agents read .okf/index.md</text>
+    <text x="764" y="362">.okf/okfpm.lock</text>
+    <text x="764" y="384">agents read .okf/index.md</text>
+  </g>
+  <g stroke="#a5b4fc" stroke-width="2.5" fill="none">
+    <path d="M340 220 H377"/><path d="M367 211 L379 220 L367 229"/>
+    <path d="M695 210 C715 210 715 92 732 92"/><path d="M722 84 L734 92 L722 100"/>
+    <path d="M695 220 H732"/><path d="M722 211 L734 220 L722 229"/>
+    <path d="M695 230 C715 230 715 348 732 348"/><path d="M722 340 L734 348 L722 356"/>
+  </g>
+</svg>
