@@ -46,7 +46,7 @@ The okfpm block of `AGENTS.md` and `CLAUDE.md` follows the roles of the project.
 okfpm validate wiki --strict
 ```
 
-`validate` checks the structural rules of OKF: only the root `index.md` has frontmatter, `index.md` and `log.md` are reserved, every concept has a `type`, links stay inside the bundle and lead somewhere. Problems are warnings, and `--strict` turns them into a failure.
+`validate` checks the structural rules of OKF: only the root `index.md` has frontmatter, `index.md` and `log.md` are reserved, every concept has a `type`, and links stay inside the bundle and lead to a file or directory that exists, whether they are relative to the file or start with `/` from the bundle root. Problems are warnings, and `--strict` turns them into a failure.
 
 ## Review before publishing
 
