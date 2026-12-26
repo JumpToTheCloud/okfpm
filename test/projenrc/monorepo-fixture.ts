@@ -29,6 +29,41 @@ export interface MonorepoFixtureOptions {
    * @default - no analytics
    */
   readonly cloudflareWebAnalyticsToken?: string;
+
+  /**
+   * Token that verifies the documentation in Google Search Console.
+   *
+   * @default - no verification tag
+   */
+  readonly googleSiteVerification?: string;
+
+  /**
+   * Social image of the documentation, relative to `public/`.
+   *
+   * @default - no social image
+   */
+  readonly socialImage?: string;
+
+  /**
+   * Title of the blog of the documentation.
+   *
+   * @default - no blog
+   */
+  readonly blogTitle?: string;
+
+  /**
+   * Whether the documentation publishes `llms.txt`.
+   *
+   * @default false
+   */
+  readonly llmsTxt?: boolean;
+
+  /**
+   * Path the documentation is served under.
+   *
+   * @default "/okfpm"
+   */
+  readonly basePath?: string;
 }
 
 /**
@@ -133,10 +168,14 @@ export class MonorepoFixture {
         title: 'okfpm',
         description: 'Docs',
         site: 'https://example.github.io',
-        basePath: '/okfpm',
+        basePath: options.basePath ?? '/okfpm',
         repository,
         minNodeVersion: CodeStyle.DOCS_MIN_NODE_VERSION,
         cloudflareWebAnalyticsToken: options.cloudflareWebAnalyticsToken,
+        googleSiteVerification: options.googleSiteVerification,
+        socialImage: options.socialImage,
+        blogTitle: options.blogTitle,
+        llmsTxt: options.llmsTxt,
         sidebar: [{ label: 'Guides', directory: 'guides' }],
       });
       new KnowledgeBundles(root, {
