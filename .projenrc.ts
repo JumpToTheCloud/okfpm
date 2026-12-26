@@ -122,6 +122,9 @@ const docs = new StarlightDocsProject({
   repository,
   minNodeVersion: CodeStyle.DOCS_MIN_NODE_VERSION,
   cloudflareWebAnalyticsToken: '762b516abdad47f6a6effa7822eb7b1d',
+  socialImage: 'og.png',
+  blogTitle: 'Blog',
+  llmsTxt: true,
   sidebar: [
     { label: 'Getting started', directory: 'getting-started' },
     { label: 'Guides', directory: 'guides' },

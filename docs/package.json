@@ -34,6 +34,8 @@
     "eslint-plugin-prettier": "^5.5.7",
     "okfpm": "workspace:*",
     "prettier": "^3.10.3",
+    "starlight-blog": "^0.31",
+    "starlight-llms-txt": "^0.12",
     "typescript": "~5.9.0",
     "vitest": "^5"
   },

@@ -82,6 +82,36 @@ export interface StarlightDocsProjectOptions {
   readonly cloudflareWebAnalyticsToken?: string;
 
   /**
+   * Token of the HTML tag that verifies the site in Google Search Console. It is public.
+   *
+   * @default - the site carries no verification tag
+   */
+  readonly googleSiteVerification?: string;
+
+  /**
+   * Image that social networks show for a link to the site, relative to `public/`. It measures
+   * 1200x630 pixels.
+   *
+   * @default - links are shown without an image
+   */
+  readonly socialImage?: string;
+
+  /**
+   * Title of the blog, whose posts are the pages of `src/content/docs/blog/`.
+   *
+   * @default - the site has no blog
+   */
+  readonly blogTitle?: string;
+
+  /**
+   * Whether to publish `llms.txt`, `llms-full.txt` and `llms-small.txt`, which give AI agents the
+   * content of the site as Markdown.
+   *
+   * @default false
+   */
+  readonly llmsTxt?: boolean;
+
+  /**
    * Directory of the project, relative to the root.
    *
    * @default "docs"
@@ -189,6 +219,8 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
       devDeps: [
         'astro@^7.5',
         '@astrojs/starlight@^0.43',
+        ...(options.blogTitle ? ['starlight-blog@^0.31'] : []),
+        ...(options.llmsTxt ? ['starlight-llms-txt@^0.12'] : []),
         `${options.cli.package.packageName}@workspace:*`,
       ],
       tsconfig: {
@@ -214,7 +246,7 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
     this.package.addField('type', 'module');
 
     this.writeAstroConfig(options);
-    this.writeContentConfig();
+    this.writeContentConfig(options);
 
     const executable = posix.relative(
       this.outdir,
@@ -281,6 +313,12 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
     file.line(`// ${PROJEN_MARKER}`);
     file.line("import { defineConfig } from 'astro/config';");
     file.line("import starlight from '@astrojs/starlight';");
+    if (options.blogTitle) {
+      file.line("import starlightBlog from 'starlight-blog';");
+    }
+    if (options.llmsTxt) {
+      file.line("import starlightLlmsTxt from 'starlight-llms-txt';");
+    }
     file.line();
     file.open('export default defineConfig({');
     file.line(`site: ${JSON.stringify(options.site)},`);
@@ -296,14 +334,62 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
       `editLink: { baseUrl: ${JSON.stringify(`${repository}/edit/main/${posix.relative(options.parent.outdir, this.outdir)}/`)} },`
     );
     file.line(`sidebar: ${JSON.stringify(sidebar)},`);
-    if (options.cloudflareWebAnalyticsToken) {
-      file.line(
-        `head: ${JSON.stringify([this.cloudflareWebAnalytics(options.cloudflareWebAnalyticsToken)])},`
-      );
+    const head = this.head(options);
+    if (head.length > 0) {
+      file.line(`head: ${JSON.stringify(head)},`);
+    }
+    const plugins = this.plugins(options);
+    if (plugins.length > 0) {
+      file.line(`plugins: [${plugins.join(', ')}],`);
     }
     file.close('}),');
     file.close('],');
     file.close('});');
+  }
+
+  private plugins(options: StarlightDocsProjectOptions): string[] {
+    const plugins: string[] = [];
+    if (options.blogTitle) {
+      plugins.push(
+        `starlightBlog({ title: ${JSON.stringify(options.blogTitle)} })`
+      );
+    }
+    if (options.llmsTxt) {
+      plugins.push('starlightLlmsTxt()');
+    }
+    return plugins;
+  }
+
+  private head(options: StarlightDocsProjectOptions): object[] {
+    const head: object[] = [];
+    if (options.cloudflareWebAnalyticsToken) {
+      head.push(
+        this.cloudflareWebAnalytics(options.cloudflareWebAnalyticsToken)
+      );
+    }
+    if (options.googleSiteVerification) {
+      head.push({
+        tag: 'meta',
+        attrs: {
+          name: 'google-site-verification',
+          content: options.googleSiteVerification,
+        },
+      });
+    }
+    if (options.socialImage) {
+      const image = `${this.site.replace(/\/+$/, '')}${this.basePath}/${options.socialImage}`;
+      head.push(
+        { tag: 'meta', attrs: { property: 'og:image', content: image } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:alt', content: options.description },
+        },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: image } }
+      );
+    }
+    return head;
   }
 
   private cloudflareWebAnalytics(token: string): object {
@@ -317,15 +403,21 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
     };
   }
 
-  private writeContentConfig(): void {
+  private writeContentConfig(options: StarlightDocsProjectOptions): void {
     const file = new SourceCode(this, 'src/content.config.ts');
     file.line(`// ${PROJEN_MARKER}`);
     file.line("import { defineCollection } from 'astro:content';");
     file.line("import { docsLoader } from '@astrojs/starlight/loaders';");
     file.line("import { docsSchema } from '@astrojs/starlight/schema';");
+    if (options.blogTitle) {
+      file.line("import { blogSchema } from 'starlight-blog/schema';");
+    }
     file.line();
+    const schema = options.blogTitle
+      ? 'docsSchema({ extend: (context) => blogSchema(context) })'
+      : 'docsSchema()';
     file.line(
-      'export const collections = { docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }) };'
+      `export const collections = { docs: defineCollection({ loader: docsLoader(), schema: ${schema} }) };`
     );
   }
 }
