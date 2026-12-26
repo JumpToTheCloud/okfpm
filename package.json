@@ -3,7 +3,7 @@
   "description": "Monorepo of the okfpm CLI and its Claude Code plugin marketplace.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/antoniomperez/okfpm"
+    "url": "https://github.com/JumpToTheCloud/okfpm"
   },
   "scripts": {
     "build": "projen build",

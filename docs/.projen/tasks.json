@@ -70,7 +70,7 @@
       "description": "Generate releases/index.md from the release tags of the repository",
       "steps": [
         {
-          "exec": "node lib/release-notes-main.js https://github.com/antoniomperez/okfpm src/content/docs/releases/index.md"
+          "exec": "node lib/release-notes-main.js https://github.com/JumpToTheCloud/okfpm src/content/docs/releases/index.md"
         }
       ]
     },
