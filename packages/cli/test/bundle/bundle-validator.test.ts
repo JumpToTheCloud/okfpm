@@ -63,6 +63,23 @@ describe('BundleValidator', () => {
     ]);
   });
 
+  it('resolves links that start with a slash from the bundle root', () => {
+    const report = validator.validate(
+      BundleBuilder.from({
+        'guides/c.md':
+          '---\ntype: c\n---\n[file](/sub/d.md) [dir](/sub) [root](/) [gone](/missing.md) [net](//example.com/x.md)',
+        'sub/d.md': '---\ntype: d\n---\n',
+      })
+    );
+    expect(report.issues).toEqual([
+      {
+        path: 'guides/c.md',
+        rule: 'broken-link',
+        message: 'the link "/missing.md" points to a missing file',
+      },
+    ]);
+  });
+
   it('reports a bundle without concepts', () => {
     expect(
       validator
