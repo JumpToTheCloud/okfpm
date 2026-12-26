@@ -52,6 +52,36 @@ describe('AuthenticationChallenge', () => {
       scope: 'repository:a/b:pull',
     });
   });
+
+  it('parses a Basic challenge and parameters without quotes', () => {
+    const challenge = AuthenticationChallenge.parse(
+      'Basic realm=registry, charset="UTF-8"'
+    );
+    expect(challenge.scheme).toBe('basic');
+    expect(challenge.parameters).toEqual({
+      realm: 'registry',
+      charset: 'UTF-8',
+    });
+  });
+
+  it('ignores words without a value and keeps quoted commas', () => {
+    const challenge = AuthenticationChallenge.parse(
+      'Bearer error, realm="https://r.example/token?a=1,b=2",service=r'
+    );
+    expect(challenge.parameters).toEqual({
+      realm: 'https://r.example/token?a=1,b=2',
+      service: 'r',
+    });
+  });
+
+  it('parses a long header without parameters in linear time', () => {
+    const started = performance.now();
+    const challenge = AuthenticationChallenge.parse(
+      `Bearer ${'A'.repeat(200_000)}`
+    );
+    expect(challenge.parameters).toEqual({});
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
 });
 
 describe('BundlePublisher and BundleFetcher', () => {

@@ -158,6 +158,21 @@ describe('ManagedBlock', () => {
       '<!-- begin -->\nonly\n<!-- end -->\n'
     );
   });
+
+  it('separates the block from a file that ends with several new lines', () => {
+    expect(block.apply('# Project\n\n\n\n', ['one'])).toBe(
+      '# Project\n\n<!-- begin -->\none\n<!-- end -->\n'
+    );
+  });
+
+  it('appends to a file with many new lines inside in linear time', () => {
+    const text = `${'\n'.repeat(200_000)}x`;
+    const started = performance.now();
+    expect(block.apply(text, ['one'])).toBe(
+      `${text}\n\n<!-- begin -->\none\n<!-- end -->\n`
+    );
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
 });
 
 describe('ProjectManifest and ProjectLock', () => {
