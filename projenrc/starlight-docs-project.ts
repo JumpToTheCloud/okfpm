@@ -241,7 +241,7 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
       ],
     });
     this.site = options.site;
-    this.basePath = options.basePath.replace(/\/+$/, '');
+    this.basePath = this.withoutTrailingSlashes(options.basePath);
     this.package.addField('private', true);
     this.package.addField('type', 'module');
 
@@ -258,7 +258,7 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
     });
     this.releaseNotesTask = this.addTask('docs:releases', {
       description: `Generate ${StarlightDocsProject.RELEASES_DIRECTORY}/index.md from the release tags of the repository`,
-      exec: `node ${this.libdir}/release-notes-main.js ${options.repository.replace(/\/+$/, '')} ${posix.join(StarlightDocsProject.CONTENT_DIRECTORY, StarlightDocsProject.RELEASES_DIRECTORY, 'index.md')}`,
+      exec: `node ${this.libdir}/release-notes-main.js ${this.withoutTrailingSlashes(options.repository)} ${posix.join(StarlightDocsProject.CONTENT_DIRECTORY, StarlightDocsProject.RELEASES_DIRECTORY, 'index.md')}`,
     });
     this.siteBuildTask = this.addTask('site:build', {
       description:
@@ -304,7 +304,7 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
   }
 
   private writeAstroConfig(options: StarlightDocsProjectOptions): void {
-    const repository = options.repository.replace(/\/+$/, '');
+    const repository = this.withoutTrailingSlashes(options.repository);
     const sidebar = options.sidebar.map((group) => ({
       label: group.label,
       items: [{ autogenerate: { directory: group.directory } }],
@@ -377,7 +377,7 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
       });
     }
     if (options.socialImage) {
-      const image = `${this.site.replace(/\/+$/, '')}${this.basePath}/${options.socialImage}`;
+      const image = `${this.withoutTrailingSlashes(this.site)}${this.basePath}/${options.socialImage}`;
       head.push(
         { tag: 'meta', attrs: { property: 'og:image', content: image } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
@@ -419,5 +419,17 @@ export class StarlightDocsProject extends typescript.TypeScriptProject {
     file.line(
       `export const collections = { docs: defineCollection({ loader: docsLoader(), schema: ${schema} }) };`
     );
+  }
+
+  /**
+   * Removes the slashes at the end of a path or URL in one pass, without a regular expression
+   * that a long run of slashes could make slow.
+   */
+  private withoutTrailingSlashes(value: string): string {
+    let end = value.length;
+    while (end > 0 && value[end - 1] === '/') {
+      end -= 1;
+    }
+    return value.slice(0, end);
   }
 }
