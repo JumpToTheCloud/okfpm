@@ -59,6 +59,13 @@ export interface MonorepoFixtureOptions {
   readonly llmsTxt?: boolean;
 
   /**
+   * Whether the release signs the published knowledge bundles with cosign.
+   *
+   * @default false
+   */
+  readonly signKnowledge?: boolean;
+
+  /**
    * Path the documentation is served under.
    *
    * @default "/okfpm"
@@ -185,6 +192,7 @@ export class MonorepoFixture {
         registry: 'ghcr.io',
         nodeVersion: CodeStyle.WORKFLOW_NODE_VERSION,
         pnpmVersion: CodeStyle.PNPM_VERSION,
+        sign: options.signKnowledge,
       });
       new DocsPublishing(root, {
         docs,

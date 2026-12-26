@@ -3,6 +3,7 @@ import { parse } from 'yaml';
 import { MonorepoFixture } from './monorepo-fixture';
 import {
   CodeStyle,
+  KnowledgeBundles,
   StarlightDocsProject,
   UnifiedRelease,
 } from '../../projenrc';
@@ -595,6 +596,61 @@ describe('okfpm monorepo synthesis', () => {
       expect(publish.run).toContain(
         'npx --yes "okfpm@$VERSION" push knowledge/okfpm --tag "$VERSION" --strict --require-reviewed'
       );
+    });
+  });
+
+  describe('KnowledgeBundles signatures', () => {
+    it('signs every published bundle by digest with keyless cosign on request', () => {
+      const signed = MonorepoFixture.synth('1.4.0', { signKnowledge: true });
+      const job = parse(signed.file('.github/workflows/release.yml')).jobs
+        .knowledge;
+      expect(job.permissions).toEqual({
+        contents: 'read',
+        packages: 'write',
+        'id-token': 'write',
+      });
+      const names = job.steps.map((step: { name: string }) => step.name);
+      expect(names.slice(-3)).toEqual([
+        'Install cosign',
+        'Publish knowledge/okfpm/',
+        'Sign knowledge/okfpm/',
+      ]);
+      const install = job.steps.find(
+        (step: { name: string }) => step.name === 'Install cosign'
+      );
+      expect(install.uses).toBe(KnowledgeBundles.COSIGN_INSTALLER);
+      expect(install.with).toEqual({
+        'cosign-release': KnowledgeBundles.COSIGN_VERSION,
+      });
+      const sign = job.steps.find(
+        (step: { name: string }) => step.name === 'Sign knowledge/okfpm/'
+      );
+      expect(sign.env).toMatchObject({
+        TAG: '${{ needs.release.outputs.tag }}',
+        OKFPM_REGISTRY_HOST: 'ghcr.io',
+        OKFPM_REGISTRY_PASSWORD: '${{ secrets.GITHUB_TOKEN }}',
+      });
+      expect(sign.run).toContain(
+        'npx --yes "okfpm@$VERSION" inspect "ghcr.io/example/okfpm-knowledge:$VERSION" --json'
+      );
+      expect(sign.run).toContain('test -n "$DIGEST"');
+      expect(sign.run).toContain(
+        'cosign login ghcr.io --username "$OKFPM_REGISTRY_USERNAME" --password-stdin'
+      );
+      expect(sign.run).toContain(
+        'cosign sign --yes "ghcr.io/example/okfpm-knowledge@$DIGEST"'
+      );
+    });
+
+    it('does not sign bundles unless asked to', () => {
+      const job = parse(monorepo.file('.github/workflows/release.yml')).jobs
+        .knowledge;
+      expect(job.permissions).toEqual({ contents: 'read', packages: 'write' });
+      expect(
+        job.steps.some(
+          (step: { name: string }) => step.name === 'Install cosign'
+        )
+      ).toBe(false);
     });
   });
 
