@@ -1,6 +1,6 @@
 {
   "name": "okfpm",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0-rc.1",
   "description": "Install, verify and publish Open Knowledge Format (OKF) bundles from Claude Code with the okfpm CLI.",
   "author": {
     "name": "Jump to the Cloud",
