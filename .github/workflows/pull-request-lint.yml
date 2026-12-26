@@ -33,6 +33,8 @@ jobs:
             refactor
             test
             revert
+            build
+            perf
             ci
           requireScope: false
   pull-request-lint:

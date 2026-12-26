@@ -3,6 +3,10 @@
 ## 2026-12-26
 
 * **Verification**: human:antonio-marquez reviewed and confirmed [Security and trust](concepts/security-and-trust.md).
+* **Verification**: human:antonio-marquez reviewed and confirmed [Publish bundles](guides/publish-bundles.md).
+* **Update**: [Security and trust](concepts/security-and-trust.md) says that releases sign the okfpm knowledge bundle with keyless cosign and how to check the signature.
+* **Update**: [Publish bundles](guides/publish-bundles.md) explains how to sign a published bundle with keyless cosign in GitHub Actions.
+* **Verification**: human:antonio-marquez reviewed and confirmed [Security and trust](concepts/security-and-trust.md).
 * **Creation**: Added [Security and trust](concepts/security-and-trust.md), a Concept, from the Security and trust page of the okfpm documentation and SECURITY.md.
 * **Verification**: human:antonio-marquez reviewed and confirmed [Consume bundles](guides/consume-bundles.md).
 * **Verification**: human:antonio-marquez reviewed and confirmed [Write bundles](guides/write-bundles.md).

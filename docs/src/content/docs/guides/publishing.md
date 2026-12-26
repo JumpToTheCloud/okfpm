@@ -79,3 +79,23 @@ jobs:
           OKFPM_REGISTRY_USERNAME: ${{ github.actor }}
           OKFPM_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+## Sign a bundle
+
+okfpm does not sign bundles itself, but a published bundle is an OCI artifact that [cosign](https://docs.sigstore.dev/) can sign. In GitHub Actions, cosign signs without long-lived keys: it uses the identity of the workflow, which consumers then check with `cosign verify`. Sign the digest that `push` published, not the tag, so the signature covers exactly that content. Add `id-token: write` to the permissions of the job, and these steps after the publish step:
+
+```yaml title=".github/workflows/publish-knowledge.yml"
+      - uses: sigstore/cosign-installer@v4.1.4
+      - run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          DIGEST=$(npx okfpm inspect "ghcr.io/${{ github.repository }}:$VERSION" --json | jq -r '.reference | split("@")[1]')
+          test -n "$DIGEST"
+          echo "$OKFPM_REGISTRY_PASSWORD" | cosign login ghcr.io --username "$OKFPM_REGISTRY_USERNAME" --password-stdin
+          cosign sign --yes "ghcr.io/${{ github.repository }}@$DIGEST"
+        env:
+          OKFPM_REGISTRY_HOST: ghcr.io
+          OKFPM_REGISTRY_USERNAME: ${{ github.actor }}
+          OKFPM_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Tell your consumers which workflow signs your bundles, so they can check it as [Security and trust](../../concepts/security-and-trust/#check-a-signature) explains.

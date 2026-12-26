@@ -140,6 +140,7 @@ new KnowledgeBundles(root, {
   registry: 'ghcr.io',
   nodeVersion: CodeStyle.WORKFLOW_NODE_VERSION,
   pnpmVersion: CodeStyle.PNPM_VERSION,
+  sign: true,
 });
 new DocsPublishing(root, {
   docs,

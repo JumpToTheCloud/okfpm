@@ -117,6 +117,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     if: needs.release.outputs.published == 'true'
     steps:
       - name: Checkout
@@ -137,6 +138,11 @@ jobs:
           VERSION="${TAG#v}"
           for attempt in $(seq 1 40); do npm view "okfpm@$VERSION" version >/dev/null 2>&1 && exit 0; echo "npm has not served okfpm@$VERSION yet, retrying in 15s"; sleep 15; done
           exit 1
+      - name: Install cosign
+        id: install_cosign
+        uses: sigstore/cosign-installer@v4.1.4
+        with:
+          cosign-release: v3.1.7
       - name: Publish knowledge/okfpm/
         id: publish_knowledge_okfpm
         env:
@@ -147,6 +153,19 @@ jobs:
         run: |-
           VERSION="${TAG#v}"
           npx --yes "okfpm@$VERSION" push knowledge/okfpm --tag "$VERSION" --strict --require-reviewed
+      - name: Sign knowledge/okfpm/
+        id: sign_knowledge_okfpm
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+          OKFPM_REGISTRY_HOST: ghcr.io
+          OKFPM_REGISTRY_USERNAME: ${{ github.actor }}
+          OKFPM_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |-
+          VERSION="${TAG#v}"
+          DIGEST=$(npx --yes "okfpm@$VERSION" inspect "ghcr.io/jumptothecloud/okfpm-knowledge:$VERSION" --json | jq -r '.reference | split("@")[1]')
+          test -n "$DIGEST"
+          echo "$OKFPM_REGISTRY_PASSWORD" | cosign login ghcr.io --username "$OKFPM_REGISTRY_USERNAME" --password-stdin
+          cosign sign --yes "ghcr.io/jumptothecloud/okfpm-knowledge@$DIGEST"
   docs:
     needs: release
     runs-on: ubuntu-latest

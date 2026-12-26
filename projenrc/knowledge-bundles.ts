@@ -46,6 +46,14 @@ export interface KnowledgeBundlesOptions {
    * @default "knowledge"
    */
   readonly directory?: string;
+
+  /**
+   * Whether the release signs every published bundle by digest with keyless cosign, so anyone
+   * can check with `cosign verify` that the release workflow of the repository published it.
+   *
+   * @default false
+   */
+  readonly sign?: boolean;
 }
 
 /**
@@ -56,13 +64,24 @@ export interface KnowledgeBundlesOptions {
  * are local only. A bundle is published only when every concept is human-reviewed
  * (`--require-reviewed`). A build never requires a review, so new content can wait for it, but
  * the `knowledge` workflow does on every pull request: a pull request with a concept that no
- * person has reviewed fails that check and, once it is required, cannot be merged.
+ * person has reviewed fails that check and, once it is required, cannot be merged. With `sign`,
+ * the release also signs every published bundle by digest with keyless cosign.
  */
 export class KnowledgeBundles extends Component {
   /**
    * Name of the workflow that checks on every pull request that every concept is reviewed.
    */
   public static readonly WORKFLOW_NAME = 'knowledge';
+
+  /**
+   * The action that installs cosign in the release job.
+   */
+  public static readonly COSIGN_INSTALLER = 'sigstore/cosign-installer@v4.1.4';
+
+  /**
+   * The cosign release that signs the published bundles.
+   */
+  public static readonly COSIGN_VERSION = 'v3.1.7';
 
   /**
    * Task that validates every bundle strictly.
@@ -126,6 +145,11 @@ export class KnowledgeBundles extends Component {
       return;
     }
     const cliPackage = options.cli.package.packageName;
+    const credentials = {
+      OKFPM_REGISTRY_HOST: options.registry,
+      OKFPM_REGISTRY_USERNAME: '${{ github.actor }}',
+      OKFPM_REGISTRY_PASSWORD: '${{ secrets.GITHUB_TOKEN }}',
+    };
     const steps: JobStep[] = [
       WorkflowSteps.checkout({
         with: { ref: UnifiedRelease.TAG_EXPRESSION },
@@ -144,25 +168,47 @@ export class KnowledgeBundles extends Component {
           'exit 1',
         ].join('\n'),
       },
-      ...published.map((bundle) => ({
-        name: `Publish ${bundle.directory}/`,
-        env: {
-          TAG: UnifiedRelease.TAG_EXPRESSION,
-          OKFPM_REGISTRY_HOST: options.registry,
-          OKFPM_REGISTRY_USERNAME: '${{ github.actor }}',
-          OKFPM_REGISTRY_PASSWORD: '${{ secrets.GITHUB_TOKEN }}',
+      ...(options.sign
+        ? [
+            {
+              name: 'Install cosign',
+              uses: KnowledgeBundles.COSIGN_INSTALLER,
+              with: { 'cosign-release': KnowledgeBundles.COSIGN_VERSION },
+            },
+          ]
+        : []),
+      ...published.flatMap((bundle) => [
+        {
+          name: `Publish ${bundle.directory}/`,
+          env: { TAG: UnifiedRelease.TAG_EXPRESSION, ...credentials },
+          run: [
+            'VERSION="${TAG#v}"',
+            `npx --yes "${cliPackage}@$VERSION" push ${bundle.directory} --tag "$VERSION" --strict --require-reviewed`,
+          ].join('\n'),
         },
-        run: [
-          'VERSION="${TAG#v}"',
-          `npx --yes "${cliPackage}@$VERSION" push ${bundle.directory} --tag "$VERSION" --strict --require-reviewed`,
-        ].join('\n'),
-      })),
+        ...(options.sign
+          ? [
+              {
+                name: `Sign ${bundle.directory}/`,
+                env: { TAG: UnifiedRelease.TAG_EXPRESSION, ...credentials },
+                run: [
+                  'VERSION="${TAG#v}"',
+                  `DIGEST=$(npx --yes "${cliPackage}@$VERSION" inspect "${bundle.repository}:$VERSION" --json | jq -r '.reference | split("@")[1]')`,
+                  'test -n "$DIGEST"',
+                  `echo "$OKFPM_REGISTRY_PASSWORD" | cosign login ${options.registry} --username "$OKFPM_REGISTRY_USERNAME" --password-stdin`,
+                  `cosign sign --yes "${bundle.repository}@$DIGEST"`,
+                ].join('\n'),
+              },
+            ]
+          : []),
+      ]),
     ];
     options.release.addFollowUpJob('knowledge', {
       runsOn: ['ubuntu-latest'],
       permissions: {
         contents: JobPermission.READ,
         packages: JobPermission.WRITE,
+        ...(options.sign ? { idToken: JobPermission.WRITE } : {}),
       },
       steps,
     });

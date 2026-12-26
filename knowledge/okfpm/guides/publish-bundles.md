@@ -12,10 +12,12 @@ sources:
     title: "okfpm documentation: Publishing to a registry"
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-21T20:27:27Z"
+  at: "2026-12-26T22:31:32Z"
 verified:
   - by: "human:antonio-marquez"
     at: "2026-12-21T20:50:48Z"
+  - by: "human:antonio-marquez"
+    at: "2026-12-26T22:34:43Z"
 ---
 # Publish bundles
 
@@ -28,5 +30,7 @@ verified:
 - [okfpm pack](../reference/cli/pack.md) writes the archive locally and [okfpm inspect](../reference/cli/inspect.md) shows what was published.
 
 Credentials come from Docker's configuration (`docker login`, credential helpers such as `gcloud auth configure-docker` or `docker-credential-ecr-login`). In CI, set `OKFPM_REGISTRY_HOST`, `OKFPM_REGISTRY_USERNAME` and `OKFPM_REGISTRY_PASSWORD`; on GitHub Actions, the workflow token with `packages: write` pushes to `ghcr.io`. See [Environment variables](../reference/environment.md).
+
+okfpm does not sign bundles itself. In GitHub Actions, a publisher can sign the published digest with keyless cosign: give the job `id-token: write`, install cosign with `sigstore/cosign-installer`, read the digest with `okfpm inspect <reference> --json`, and run `cosign sign --yes <repository>@<digest>`. Consumers check it with `cosign verify`; see [Security and trust](../concepts/security-and-trust.md).[^docs]
 
 [^docs]: From the Publishing to a registry guide of the okfpm documentation.
