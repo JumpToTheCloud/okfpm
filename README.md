@@ -8,7 +8,7 @@ okfpm init
 okfpm add ghcr.io/acme/runbooks:^1.2
 ```
 
-Read the documentation at <https://antoniomperez.github.io/okfpm/>.
+Read the documentation at <https://jumptothecloud.github.io/okfpm/>.
 
 ## What is in this repository
 
@@ -17,12 +17,12 @@ Read the documentation at <https://antoniomperez.github.io/okfpm/>.
 | `packages/cli/` | The `okfpm` CLI, published to npm |
 | `plugins/okfpm/` | The okfpm plugin for Claude Code, served by the marketplace in `.claude-plugin/` |
 | `docs/` | The documentation site, built with Astro Starlight |
-| `knowledge/` | The OKF bundles written in this repository, one per subdirectory. `knowledge/okfpm/` summarizes the documentation for agents and is published to `ghcr.io/antoniomperez/okfpm-knowledge` |
+| `knowledge/` | The OKF bundles written in this repository, one per subdirectory. `knowledge/okfpm/` summarizes the documentation for agents and is published to `ghcr.io/jumptothecloud/okfpm-knowledge` |
 
 Install the Claude Code plugin with:
 
 ```sh
-claude plugin marketplace add antoniomperez/okfpm
+claude plugin marketplace add JumpToTheCloud/okfpm
 claude plugin install okfpm@okfpm
 ```
 
