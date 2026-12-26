@@ -7,7 +7,7 @@
 
 [![npm version](https://img.shields.io/npm/v/okfpm?logo=npm)](https://www.npmjs.com/package/okfpm)
 [![Node.js version](https://img.shields.io/node/v/okfpm?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![install size](https://packagephobia.com/badge?p=okfpm)](https://packagephobia.com/result?p=okfpm)
+[![unpacked size](https://img.shields.io/npm/unpacked-size/okfpm)](https://www.npmjs.com/package/okfpm)
 [![license](https://img.shields.io/github/license/JumpToTheCloud/okfpm)](https://github.com/JumpToTheCloud/okfpm/blob/main/LICENSE)
 
 [![integration](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml)
@@ -29,10 +29,10 @@ Or run it without installing it with `npx okfpm`, `pnpm dlx okfpm`, `yarn dlx ok
 
 ```sh
 okfpm init
-okfpm add ghcr.io/acme/runbooks:^1.2
+okfpm add ghcr.io/jumptothecloud/okfpm-knowledge:^1.0
 ```
 
-`init` creates `.okf/` and an okfpm block in `AGENTS.md` and `CLAUDE.md` that tells agents how to read the bundles. `add` installs the highest release in the range into `.okf/runbooks/` and pins it in `.okf/okfpm.lock`. Commit `.okf/okfpm.yaml`, `.okf/okfpm.lock`, `.okf/index.md` and `.okf/.gitignore`; elsewhere and in CI, `okfpm install --frozen-lockfile` installs exactly what the lock pins.
+`init` creates `.okf/` and an okfpm block in `AGENTS.md` and `CLAUDE.md` that tells agents how to read the bundles. `add` installs the highest release in the range of the public bundle that documents okfpm into `.okf/okfpm-knowledge/` and pins it in `.okf/okfpm.lock`. Commit `.okf/okfpm.yaml`, `.okf/okfpm.lock`, `.okf/index.md` and `.okf/.gitignore`; elsewhere and in CI, `okfpm install --frozen-lockfile` installs exactly what the lock pins.
 
 ## Write and publish bundles
 
