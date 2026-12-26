@@ -1,7 +1,8 @@
 ---
-title: Publishing to a registry
+title: Publish OKF bundles to GHCR, Docker Hub or ECR
 description: Pack and publish an OKF bundle to any OCI registry, from a laptop or from CI.
 sidebar:
+  label: Publishing to a registry
   order: 3
 ---
 
