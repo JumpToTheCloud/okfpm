@@ -2,6 +2,9 @@
 
 ## 2026-12-26
 
+* **Verification**: human:antonio-marquez reviewed and confirmed [Consume bundles](guides/consume-bundles.md).
+* **Verification**: human:antonio-marquez reviewed and confirmed [Write bundles](guides/write-bundles.md).
+* **Verification**: human:antonio-marquez reviewed and confirmed [JSON output](reference/json-output.md).
 * **Update**: [Consume bundles](guides/consume-bundles.md) uses the public okfpm knowledge bundle as a first example and explains the credentials of a private registry in CI.
 * **Update**: [Write bundles](guides/write-bundles.md) asks to link every concept from an index, records `human:<id>` for concepts written by a person and says that validate checks links from the bundle root.
 * **Update**: [JSON output](reference/json-output.md) says that `validate --require-reviewed` exits with 1 when a concept is not human-reviewed.
