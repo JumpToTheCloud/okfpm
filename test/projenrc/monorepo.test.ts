@@ -360,8 +360,15 @@ describe('okfpm monorepo synthesis', () => {
       ).toBe(600);
     });
 
-    it('bumps only release candidates of the configured major version', () => {
+    it('bumps stable versions of the configured major version', () => {
       const bump = monorepo.file('.projen/tasks.json').tasks.bump;
+      expect(bump.env).toMatchObject({ MAJOR: '1' });
+      expect(bump.env.PRERELEASE).toBeUndefined();
+    });
+
+    it('bumps only release candidates of the configured major version on request', () => {
+      const candidates = MonorepoFixture.synth('1.4.0', { prerelease: 'rc' });
+      const bump = candidates.file('.projen/tasks.json').tasks.bump;
       expect(bump.env).toMatchObject({ MAJOR: '1', PRERELEASE: 'rc' });
     });
 

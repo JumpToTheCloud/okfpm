@@ -66,6 +66,13 @@ export interface MonorepoFixtureOptions {
   readonly signKnowledge?: boolean;
 
   /**
+   * Pre-release identifier of the release, such as `rc`.
+   *
+   * @default - stable releases
+   */
+  readonly prerelease?: string;
+
+  /**
    * Path the documentation is served under.
    *
    * @default "/okfpm"
@@ -126,7 +133,7 @@ export class MonorepoFixture {
         credentials: root.credentials,
         pnpmVersion: CodeStyle.PNPM_VERSION,
         majorVersion: 1,
-        prerelease: 'rc',
+        prerelease: options.prerelease,
       });
       new IntegrationTests(root, {
         project: cli,
