@@ -5,8 +5,8 @@ import starlightBlog from 'starlight-blog';
 import starlightLlmsTxt from 'starlight-llms-txt';
 
 export default defineConfig({
-  site: "https://jumptothecloud.github.io",
-  base: "/okfpm",
+  site: "https://okfpm.dev",
+  base: "",
   integrations: [
     starlight({
       title: "okfpm",
@@ -14,7 +14,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: "https://github.com/JumpToTheCloud/okfpm" }],
       editLink: { baseUrl: "https://github.com/JumpToTheCloud/okfpm/edit/main/docs/" },
       sidebar: [{"label":"Getting started","items":[{"autogenerate":{"directory":"getting-started"}}]},{"label":"Guides","items":[{"autogenerate":{"directory":"guides"}}]},{"label":"Reference","items":[{"autogenerate":{"directory":"reference"}}]},{"label":"Concepts","items":[{"autogenerate":{"directory":"concepts"}}]},{"label":"Releases","items":[{"autogenerate":{"directory":"releases"}}]}],
-      head: [{"tag":"script","attrs":{"type":"module","src":"https://static.cloudflareinsights.com/beacon.min.js","data-cf-beacon":"{\"token\":\"762b516abdad47f6a6effa7822eb7b1d\"}"}},{"tag":"meta","attrs":{"property":"og:image","content":"https://jumptothecloud.github.io/okfpm/og.png"}},{"tag":"meta","attrs":{"property":"og:image:width","content":"1200"}},{"tag":"meta","attrs":{"property":"og:image:height","content":"630"}},{"tag":"meta","attrs":{"property":"og:image:alt","content":"okfpm is a package manager for Open Knowledge Format (OKF) bundles: validate, publish and install knowledge as OCI artifacts."}},{"tag":"meta","attrs":{"name":"twitter:image","content":"https://jumptothecloud.github.io/okfpm/og.png"}}],
+      head: [{"tag":"script","attrs":{"type":"module","src":"https://static.cloudflareinsights.com/beacon.min.js","data-cf-beacon":"{\"token\":\"762b516abdad47f6a6effa7822eb7b1d\"}"}},{"tag":"meta","attrs":{"property":"og:image","content":"https://okfpm.dev/og.png"}},{"tag":"meta","attrs":{"property":"og:image:width","content":"1200"}},{"tag":"meta","attrs":{"property":"og:image:height","content":"630"}},{"tag":"meta","attrs":{"property":"og:image:alt","content":"okfpm is a package manager for Open Knowledge Format (OKF) bundles: validate, publish and install knowledge as OCI artifacts."}},{"tag":"meta","attrs":{"name":"twitter:image","content":"https://okfpm.dev/og.png"}}],
       plugins: [starlightBlog({ title: "Blog" }), starlightLlmsTxt()],
     }),
   ],

@@ -21,8 +21,8 @@ const owner = {
   url: 'https://github.com/JumpToTheCloud',
 };
 const version = ReleaseVersion.fromFile();
-const site = 'https://jumptothecloud.github.io';
-const basePath = '/okfpm';
+const site = 'https://okfpm.dev';
+const basePath = '';
 const documentation = `${site}${basePath}/`;
 
 const root = new OkfpmRootProject({
