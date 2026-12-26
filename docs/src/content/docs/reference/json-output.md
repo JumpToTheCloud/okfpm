@@ -32,4 +32,4 @@ Fields without a value, such as `current` for a bundle that is not locked, are l
 
 ## Exit codes
 
-Commands exit with `0` on success and `1` on failure, with the reason on a line of standard error that starts with `error:`. `verify` fails when there is a problem and `validate --strict` when there is an issue; `outdated` always exits with `0`.
+Commands exit with `0` on success and `1` on failure, with the reason on a line of standard error that starts with `error:`. `verify` fails when there is a problem, `validate --strict` when there is an issue, and `validate --require-reviewed` when a concept has no current review by a person, even without `--strict`; `outdated` always exits with `0`.
