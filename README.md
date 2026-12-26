@@ -42,6 +42,10 @@ The `log.md` of each bundle is its change history. It always has one line per co
 
 Never write one line for several concepts: a change that touches ten concepts writes ten lines.
 
+## Contributing and security
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up the repository and open a pull request. Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) explains.
+
 ## License
 
 Apache-2.0
