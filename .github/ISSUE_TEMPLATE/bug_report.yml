@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in okfpm, its Claude Code plugin or its documentation does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. To report a vulnerability, do not use this form: follow the [security policy](https://github.com/JumpToTheCloud/okfpm/security/policy).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI
+        - Claude Code plugin
+        - Documentation
+        - Knowledge bundle
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: okfpm version
+      description: The output of `okfpm --version`.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, operating system and, for a registry problem, the registry.
+      placeholder: Node.js 22.12.0, macOS 15, ghcr.io
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran, in order, with a minimal bundle or project when it helps.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The output, including the `error:` lines. Remove tokens and other secrets.
+      render: text
+    validations:
+      required: true

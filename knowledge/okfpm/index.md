@@ -11,4 +11,4 @@ okfpm is a package manager for Open Knowledge Format (OKF) bundles: it validates
 
 * [Guides](guides/index.md) - How to consume, write and publish bundles, and the Claude Code plugin
 * [Reference](reference/index.md) - Every command, project file, JSON report, environment variable and the artifact format
-* [Concepts](concepts/index.md) - What an OKF bundle is and how okfpm handles it
+* [Concepts](concepts/index.md) - What an OKF bundle is, how okfpm handles it and what it guarantees about security and trust
