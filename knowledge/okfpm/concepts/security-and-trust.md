@@ -15,10 +15,12 @@ sources:
     title: "okfpm security policy"
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-26T22:08:52Z"
+  at: "2026-12-26T22:31:32Z"
 verified:
   - by: "human:antonio-marquez"
     at: "2026-12-26T22:23:04Z"
+  - by: "human:antonio-marquez"
+    at: "2026-12-26T22:34:43Z"
 ---
 # Security and trust
 
@@ -32,15 +34,18 @@ okfpm guarantees:
 - Bundles stay inside their directory: dot files are excluded, symbolic links never leave the bundle, and `okfpm validate` reports links outside it.
 - Review before publishing with `okfpm push --require-reviewed`.
 - Credentials are read from the `OKFPM_REGISTRY_*` variables or Docker's configuration and never written.
+- Since 1.0.0-rc.1, the release workflow of `JumpToTheCloud/okfpm` signs every version of `ghcr.io/jumptothecloud/okfpm-knowledge` by digest with keyless cosign.
 - The npm package is published by the release workflow with a provenance attestation, checked with `npm audit signatures`.
 
 okfpm does not guarantee:
 
-- Who published a bundle: it does not sign bundles or check signatures, so the access control of the registry is the only check.
+- Who published a bundle: okfpm itself does not sign bundles or check signatures when it installs them. Unless the publisher signs a bundle and the consumer checks the signature, the access control of the registry is the only check. Publishers can sign their bundles in CI, as [Publish bundles](../guides/publish-bundles.md) explains.
 - That a `human:` review is genuine: a `verified` entry is text written by the author of the bundle.
 - That the content is correct or harmless: okfpm checks the structure, not what a bundle says.
 
-Before adding a bundle, prefer known publishers, read it with `okfpm inspect` or `okfpm pull`, list its unreviewed concepts with `okfpm validate`, review every lock change from `okfpm update` in a pull request, and run `okfpm verify` in CI.
+To check the okfpm knowledge bundle, run `cosign verify` with `--certificate-identity https://github.com/JumpToTheCloud/okfpm/.github/workflows/release.yml@refs/heads/main` and `--certificate-oidc-issuer https://token.actions.githubusercontent.com`, then check that `okfpm list --json` shows the digest it verified.[^docs]
+
+Before adding a bundle, prefer known publishers, check its signature when the publisher signs it, read it with `okfpm inspect` or `okfpm pull`, list its unreviewed concepts with `okfpm validate`, review every lock change from `okfpm update` in a pull request, and run `okfpm verify` in CI.
 
 Vulnerabilities in okfpm are reported privately, through GitHub private vulnerability reporting, never in a public issue.[^policy]
 
