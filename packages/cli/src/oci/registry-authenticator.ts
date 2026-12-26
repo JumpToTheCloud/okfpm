@@ -23,12 +23,72 @@ export class AuthenticationChallenge {
     const scheme = (
       space === -1 ? header : header.slice(0, space)
     ).toLowerCase();
+    return new AuthenticationChallenge(
+      scheme,
+      AuthenticationChallenge.parseParameters(header.slice(space + 1))
+    );
+  }
+
+  /**
+   * Whether a character separates the parameters of a challenge.
+   */
+  private static isSeparator(character: string): boolean {
+    return character === ',' || /\s/.test(character);
+  }
+
+  /**
+   * Whether a character can be part of a parameter name.
+   */
+  private static isNameCharacter(character: string): boolean {
+    return /[A-Za-z_]/.test(character);
+  }
+
+  /**
+   * Reads the `name=value` and `name="value"` parameters of a challenge in one pass, so a long
+   * header from a registry cannot make it slow. Words without a value are ignored.
+   */
+  private static parseParameters(text: string): Record<string, string> {
     const parameters: Record<string, string> = {};
-    const pattern = /([a-zA-Z_]+)=(?:"([^"]*)"|([^,\s]*))/g;
-    for (const match of header.slice(space + 1).matchAll(pattern)) {
-      parameters[match[1].toLowerCase()] = match[2] ?? match[3];
+    let index = 0;
+    while (index < text.length) {
+      if (AuthenticationChallenge.isSeparator(text[index])) {
+        index += 1;
+        continue;
+      }
+      const nameStart = index;
+      while (
+        index < text.length &&
+        AuthenticationChallenge.isNameCharacter(text[index])
+      ) {
+        index += 1;
+      }
+      if (index === nameStart || text[index] !== '=') {
+        while (
+          index < text.length &&
+          !AuthenticationChallenge.isSeparator(text[index])
+        ) {
+          index += 1;
+        }
+        continue;
+      }
+      const name = text.slice(nameStart, index).toLowerCase();
+      index += 1;
+      const closing = text[index] === '"' ? text.indexOf('"', index + 1) : -1;
+      if (closing !== -1) {
+        parameters[name] = text.slice(index + 1, closing);
+        index = closing + 1;
+        continue;
+      }
+      const valueStart = index;
+      while (
+        index < text.length &&
+        !AuthenticationChallenge.isSeparator(text[index])
+      ) {
+        index += 1;
+      }
+      parameters[name] = text.slice(valueStart, index);
     }
-    return new AuthenticationChallenge(scheme, parameters);
+    return parameters;
   }
 
   /**
