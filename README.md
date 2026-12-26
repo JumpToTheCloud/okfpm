@@ -1,11 +1,27 @@
 # okfpm
 
+[![OKF v0.3](https://img.shields.io/badge/OKF-v0.3-0A7EA4)](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](plugins/okfpm/)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
+[![built with projen](https://img.shields.io/badge/built%20with-projen-ffd43b)](https://projen.io/)
+
+[![npm version](https://img.shields.io/npm/v/okfpm?logo=npm)](https://www.npmjs.com/package/okfpm)
+[![Node.js version](https://img.shields.io/node/v/okfpm?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![unpacked size](https://img.shields.io/npm/unpacked-size/okfpm)](https://www.npmjs.com/package/okfpm)
+[![license](https://img.shields.io/github/license/JumpToTheCloud/okfpm)](LICENSE)
+[![docs](https://img.shields.io/website?url=https%3A%2F%2Fokfpm.dev&label=docs)](https://okfpm.dev/)
+
+[![integration](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml)
+[![e2e](https://github.com/JumpToTheCloud/okfpm/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/e2e.yml)
+[![knowledge](https://github.com/JumpToTheCloud/okfpm/actions/workflows/knowledge.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/knowledge.yml)
+[![release](https://github.com/JumpToTheCloud/okfpm/actions/workflows/release.yml/badge.svg)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/release.yml)
+
 okfpm is a package manager for [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF) bundles. It validates bundles, publishes them to any OCI registry as deterministic artifacts, and installs them into the `.okf/` directory of a repository, pinned in a lock file. A repository can also write its own bundles next to its code, and okfpm keeps the instructions of `AGENTS.md` and `CLAUDE.md` in step, so agents know how to read and write that knowledge.
 
 ```sh
 npm install --global okfpm
 okfpm init
-okfpm add ghcr.io/acme/runbooks:^1.2
+okfpm add ghcr.io/jumptothecloud/okfpm-knowledge:^1.0
 ```
 
 Read the documentation at <https://okfpm.dev/>.
