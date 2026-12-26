@@ -506,6 +506,13 @@ describe('okfpm monorepo synthesis', () => {
       ).toBe('node lib/check-links-main.js dist /');
     });
 
+    it('removes every trailing slash of the base path', () => {
+      const site = MonorepoFixture.synth('1.4.0', {
+        basePath: `/okfpm${'/'.repeat(50_000)}`,
+      });
+      expect(site.file('docs/astro.config.mjs')).toContain('base: "/okfpm",');
+    });
+
     it('serves one unversioned site under its base path', () => {
       const config = monorepo.file('docs/astro.config.mjs') as string;
       expect(config).toContain('base: "/okfpm",');
