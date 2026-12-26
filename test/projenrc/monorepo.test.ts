@@ -44,6 +44,16 @@ describe('okfpm monorepo synthesis', () => {
       expect(Object.keys(workflow.on)).toContain('pull_request');
       expect(workflow.on.pull_request_target).toBeUndefined();
     });
+
+    it('accepts every Conventional Commits type the repository uses in pull request titles', () => {
+      const workflow = parse(
+        monorepo.file('.github/workflows/pull-request-lint.yml')
+      );
+      const types = workflow.jobs.validate.steps[0].with.types.split('\n');
+      expect(types).toEqual(
+        expect.arrayContaining(['feat', 'fix', 'docs', 'ci', 'build', 'perf'])
+      );
+    });
   });
 
   describe('okfpm package', () => {

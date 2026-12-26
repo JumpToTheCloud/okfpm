@@ -103,6 +103,8 @@ export class OkfpmRootProject extends typescript.TypeScriptProject {
               'refactor',
               'test',
               'revert',
+              'build',
+              'perf',
               'ci',
             ],
           },
