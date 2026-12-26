@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://okfpm.dev/sitemap-index.xml

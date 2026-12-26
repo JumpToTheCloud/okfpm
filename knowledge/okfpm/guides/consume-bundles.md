@@ -8,7 +8,7 @@ tags:
   - "lock"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/guides/consuming-bundles/"
+    resource: "https://okfpm.dev/guides/consuming-bundles/"
     title: "okfpm documentation: Consuming bundles"
 generated:
   by: "claude-code/claude-opus-5-5"

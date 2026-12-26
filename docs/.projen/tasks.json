@@ -156,7 +156,7 @@
           "exec": "astro build"
         },
         {
-          "exec": "node lib/check-links-main.js dist /okfpm/"
+          "exec": "node lib/check-links-main.js dist /"
         }
       ]
     },

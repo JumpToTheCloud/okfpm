@@ -7,10 +7,10 @@ tags:
   - "command"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/reference/cli/"
+    resource: "https://okfpm.dev/reference/cli/"
     title: "okfpm documentation: CLI commands"
   - id: "source"
-    resource: "https://github.com/antoniomperez/okfpm/blob/main/packages/cli/src/cli/commands/init-command.ts"
+    resource: "https://github.com/JumpToTheCloud/okfpm/blob/main/packages/cli/src/cli/commands/init-command.ts"
     title: "The init command"
 generated:
   by: "claude-code/claude-opus-5-5"

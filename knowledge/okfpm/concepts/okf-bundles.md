@@ -8,7 +8,7 @@ tags:
   - "freshness"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/concepts/okf-bundles/"
+    resource: "https://okfpm.dev/concepts/okf-bundles/"
     title: "okfpm documentation: OKF bundles"
   - id: "spec"
     resource: "https://github.com/open-knowledge-format/open-knowledge-format"

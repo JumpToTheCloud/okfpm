@@ -1,5 +1,31 @@
 # Bundle history
 
+## 2026-12-26
+
+* **Update**: [OKF bundles](concepts/okf-bundles.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Claude Code plugin](guides/claude-code.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm` and installs the plugin from the `JumpToTheCloud/okfpm` marketplace; its meaning is unchanged.
+* **Update**: [Consume bundles](guides/consume-bundles.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Install okfpm](guides/install.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Publish bundles](guides/publish-bundles.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Write bundles](guides/write-bundles.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Artifact format](reference/artifact-format.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm add](reference/cli/add.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm init](reference/cli/init.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm inspect](reference/cli/inspect.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm install](reference/cli/install.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm list](reference/cli/list.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm outdated](reference/cli/outdated.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm pack](reference/cli/pack.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm pull](reference/cli/pull.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm push](reference/cli/push.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm remove](reference/cli/remove.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm update](reference/cli/update.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm validate](reference/cli/validate.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [okfpm verify](reference/cli/verify.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Environment variables](reference/environment.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [JSON output](reference/json-output.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+* **Update**: [Project files](reference/project-files.md) cites the documentation at `okfpm.dev` and the repository at `JumpToTheCloud/okfpm`; its meaning is unchanged.
+
 ## 2026-12-21
 
 * **Update**: [Claude Code plugin](guides/claude-code.md) moved with the bundle from `knowledge/` to `knowledge/okfpm/` of the repository; its path in the bundle and its meaning are unchanged.

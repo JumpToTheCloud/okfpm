@@ -8,7 +8,7 @@ tags:
   - "project"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/reference/project-files/"
+    resource: "https://okfpm.dev/reference/project-files/"
     title: "okfpm documentation: Project files"
 generated:
   by: "claude-code/claude-opus-5-5"

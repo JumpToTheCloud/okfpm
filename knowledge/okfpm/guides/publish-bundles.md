@@ -8,7 +8,7 @@ tags:
   - "ci"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/guides/publishing/"
+    resource: "https://okfpm.dev/guides/publishing/"
     title: "okfpm documentation: Publishing to a registry"
 generated:
   by: "claude-code/claude-opus-5-5"

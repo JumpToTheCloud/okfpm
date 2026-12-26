@@ -73,7 +73,7 @@
   },
   "main": "assets/index/index.mjs",
   "license": "Apache-2.0",
-  "homepage": "https://jumptothecloud.github.io/okfpm/",
+  "homepage": "https://okfpm.dev/",
   "publishConfig": {
     "access": "public"
   },

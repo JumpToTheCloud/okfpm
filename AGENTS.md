@@ -114,7 +114,7 @@ A change is done when `npx projen build` passes and leaves no uncommitted genera
 - `reference/cli.md` is generated from `okfpm --help` on every build: never edit it; change the description or options of the command instead.
 - `releases/index.md` is generated on every build from the `v*` tags of the repository, with a link to the changelog of each GitHub release, and is not committed.
 - The site has no versions: it always describes the latest release, and the release notes page leads to the changelogs.
-- Link between pages with relative links (`../../guides/publishing/`), never absolute ones: the site is served under the `/okfpm/` base path. The build checks that every internal link of the built site resolves.
+- Link between pages with relative links (`../../guides/publishing/`), never absolute ones, so the pages do not depend on where the site is served. The site is served from the root of `https://okfpm.dev`. The build checks that every internal link of the built site resolves.
 - The TypeScript in `docs/tools/` generates the command reference and the release notes and checks the links; its tests are in `docs/test/`.
 - Document a change to the CLI in the same pull request: the site of a release is built from its tag.
 

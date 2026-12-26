@@ -19,7 +19,7 @@ head:
   - tag: meta
     attrs:
       property: og:image
-      content: https://jumptothecloud.github.io/okfpm/og/share-okf-bundles-across-repositories.png
+      content: https://okfpm.dev/og/share-okf-bundles-across-repositories.png
   - tag: meta
     attrs:
       property: og:image:alt
@@ -27,7 +27,7 @@ head:
   - tag: meta
     attrs:
       name: twitter:image
-      content: https://jumptothecloud.github.io/okfpm/og/share-okf-bundles-across-repositories.png
+      content: https://okfpm.dev/og/share-okf-bundles-across-repositories.png
   - tag: meta
     attrs:
       property: article:published_time

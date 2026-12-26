@@ -66,7 +66,7 @@ Run `okfpm <command> --help` for the options of each command.
 
 ## Documentation
 
-Read the full documentation at <https://jumptothecloud.github.io/okfpm/>. For Claude Code, the [okfpm plugin](https://github.com/JumpToTheCloud/okfpm) installs, protects and shows the bundles of a repository.
+Read the full documentation at <https://okfpm.dev/>. For Claude Code, the [okfpm plugin](https://github.com/JumpToTheCloud/okfpm) installs, protects and shows the bundles of a repository.
 
 ## License
 
