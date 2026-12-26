@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+* **Verification**: human:antonio-marquez reviewed and confirmed [Consume bundles](guides/consume-bundles.md).
+* **Update**: [Consume bundles](guides/consume-bundles.md) tries the public okfpm knowledge bundle with the range `^1.0` instead of a pre-release tag.
 * **Verification**: human:antonio-marquez reviewed and confirmed [Security and trust](concepts/security-and-trust.md).
 * **Verification**: human:antonio-marquez reviewed and confirmed [Publish bundles](guides/publish-bundles.md).
 * **Update**: [Security and trust](concepts/security-and-trust.md) says that releases sign the okfpm knowledge bundle with keyless cosign and how to check the signature.

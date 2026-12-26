@@ -15,19 +15,21 @@ sources:
     title: "okfpm documentation: Consume your first bundle"
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-26T21:53:25Z"
+  at: "2026-12-26T22:55:12Z"
 verified:
   - by: "human:antonio-marquez"
     at: "2026-12-21T20:50:48Z"
   - by: "human:antonio-marquez"
     at: "2026-12-26T21:57:54Z"
+  - by: "human:antonio-marquez"
+    at: "2026-12-26T22:59:32Z"
 ---
 # Consume bundles
 
 A consumer repository installs bundles published by others into `.okf/<name>/`, pinned in `.okf/okfpm.lock`.[^docs]
 
 1. `okfpm init` creates `.okf/` and the okfpm block of `AGENTS.md` and `CLAUDE.md`.
-2. `okfpm add <registry>/<repository>:<range or tag>` resolves the highest release tag in a range such as `^1.2`, installs it and locks it. The public bundle `ghcr.io/jumptothecloud/okfpm-knowledge:1.0.0-rc.0` works as a first try; it needs the exact tag, because it is a pre-release.[^first-bundle]
+2. `okfpm add <registry>/<repository>:<range or tag>` resolves the highest release tag in a range such as `^1.2`, installs it and locks it. The public bundle `ghcr.io/jumptothecloud/okfpm-knowledge:^1.0` works as a first try.[^first-bundle]
 3. Commit `.okf/okfpm.yaml`, `.okf/okfpm.lock`, `.okf/index.md` and `.okf/.gitignore`. The installed bundles are read-only and ignored by git: their source of truth is the registry.
 4. Elsewhere, and in CI, `okfpm install --frozen-lockfile` installs exactly what the lock pins.
 
