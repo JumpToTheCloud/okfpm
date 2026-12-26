@@ -15,7 +15,7 @@ The repository is a projen pnpm monorepo that holds:
 | `plugins/okfpm/` | Claude Code plugin that helps consume and publish bundles | Claude Code plugin `okfpm` |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace that lists the plugins | marketplace `okfpm` |
 | `docs/` | Private package with the documentation site, built with Astro Starlight | GitHub Pages, the latest release |
-| `knowledge/` | The OKF bundles written in this repository, one per subdirectory; `knowledge/okfpm/` is a portable summary of the documentation for agents | `knowledge/okfpm/` as `ghcr.io/antoniomperez/okfpm-knowledge`, one tag per release |
+| `knowledge/` | The OKF bundles written in this repository, one per subdirectory; `knowledge/okfpm/` is a portable summary of the documentation for agents | `knowledge/okfpm/` as `ghcr.io/jumptothecloud/okfpm-knowledge`, one tag per release |
 | `projenrc/` | Custom projen components that generate all of the above | not published |
 | `test/projenrc/` | Synthesis tests of the projen components | not published |
 

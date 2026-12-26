@@ -1,8 +1,8 @@
 {
   "name": "okfpm",
   "owner": {
-    "name": "antoniomperez",
-    "url": "https://github.com/antoniomperez"
+    "name": "Jump to the Cloud",
+    "url": "https://github.com/JumpToTheCloud"
   },
   "metadata": {
     "description": "Claude Code plugins for the okfpm OKF package manager.",

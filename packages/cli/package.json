@@ -3,7 +3,7 @@
   "description": "Package manager for Open Knowledge Format (OKF) bundles: pack them into OCI artifacts, publish them to any OCI registry and install them into your repositories.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/antoniomperez/okfpm"
+    "url": "https://github.com/JumpToTheCloud/okfpm"
   },
   "bin": {
     "okfpm": "assets/bin/okfpm.mjs"
@@ -73,7 +73,7 @@
   },
   "main": "assets/index/index.mjs",
   "license": "Apache-2.0",
-  "homepage": "https://antoniomperez.github.io/okfpm/",
+  "homepage": "https://jumptothecloud.github.io/okfpm/",
   "publishConfig": {
     "access": "public"
   },

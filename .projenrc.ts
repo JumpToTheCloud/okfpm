@@ -15,13 +15,13 @@ import {
   UnifiedRelease,
 } from './projenrc';
 
-const repository = 'https://github.com/antoniomperez/okfpm';
+const repository = 'https://github.com/JumpToTheCloud/okfpm';
 const owner = {
-  name: 'antoniomperez',
-  url: 'https://github.com/antoniomperez',
+  name: 'Jump to the Cloud',
+  url: 'https://github.com/JumpToTheCloud',
 };
 const version = ReleaseVersion.fromFile();
-const site = 'https://antoniomperez.github.io';
+const site = 'https://jumptothecloud.github.io';
 const basePath = '/okfpm';
 const documentation = `${site}${basePath}/`;
 
