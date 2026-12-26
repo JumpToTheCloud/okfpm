@@ -162,7 +162,7 @@ export class BundleValidator {
       if (
         /^[a-z][a-z0-9+.-]*:/i.test(target) ||
         target.startsWith('#') ||
-        target.startsWith('/')
+        target.startsWith('//')
       ) {
         continue;
       }
@@ -170,9 +170,12 @@ export class BundleValidator {
       if (withoutFragment === '') {
         continue;
       }
-      const resolved = posix.normalize(
-        posix.join(posix.dirname(path), withoutFragment)
-      );
+      const resolved = withoutFragment.startsWith('/')
+        ? posix.normalize(withoutFragment).replace(/^\/+/, '')
+        : posix.normalize(posix.join(posix.dirname(path), withoutFragment));
+      if (resolved === '') {
+        continue;
+      }
       if (resolved.startsWith('..')) {
         issues.push({
           path,
