@@ -70,4 +70,28 @@ okfpm list
 - run: npx okfpm verify
 ```
 
+Public bundles need no credentials. To install from a private registry, give the job its credentials in the `OKFPM_REGISTRY_*` variables; see [Environment variables](../../reference/environment/). For a private bundle on GitHub Container Registry, the workflow's `GITHUB_TOKEN` is enough when the job can read packages and the package grants the repository access in its settings (Manage Actions access):
+
+```yaml title=".github/workflows/knowledge.yml"
+permissions:
+  contents: read
+  packages: read
+jobs:
+  knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npx okfpm install --frozen-lockfile
+        env:
+          OKFPM_REGISTRY_HOST: ghcr.io
+          OKFPM_REGISTRY_USERNAME: ${{ github.actor }}
+          OKFPM_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+      - run: npx okfpm verify
+```
+
+The variables log in to one registry. For bundles from several private registries, log in to each with `docker login` in an earlier step, as for [publishing](../publishing/#credentials).
+
 Every command that reports something accepts `--json`; see [JSON output](../../reference/json-output/).
