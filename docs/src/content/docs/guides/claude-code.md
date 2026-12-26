@@ -11,7 +11,7 @@ The okfpm plugin brings the bundles of a repository into Claude Code. It does no
 ## Install
 
 ```sh
-claude plugin marketplace add antoniomperez/okfpm
+claude plugin marketplace add JumpToTheCloud/okfpm
 claude plugin install okfpm@okfpm
 ```
 
