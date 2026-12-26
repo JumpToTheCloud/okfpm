@@ -1,17 +1,17 @@
 # okfpm
 
 [![OKF v0.3](https://img.shields.io/badge/OKF-v0.3-0A7EA4)](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](https://github.com/antoniomperez/okfpm#readme)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](https://github.com/JumpToTheCloud/okfpm#readme)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
 [![built with projen](https://img.shields.io/badge/built%20with-projen-ffd43b)](https://projen.io/)
 
 [![npm version](https://img.shields.io/npm/v/okfpm?logo=npm)](https://www.npmjs.com/package/okfpm)
 [![Node.js version](https://img.shields.io/node/v/okfpm?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![install size](https://packagephobia.com/badge?p=okfpm)](https://packagephobia.com/result?p=okfpm)
-[![license](https://img.shields.io/github/license/antoniomperez/okfpm)](https://github.com/antoniomperez/okfpm/blob/main/LICENSE)
+[![license](https://img.shields.io/github/license/JumpToTheCloud/okfpm)](https://github.com/JumpToTheCloud/okfpm/blob/main/LICENSE)
 
-[![integration](https://github.com/antoniomperez/okfpm/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/antoniomperez/okfpm/actions/workflows/integration.yml)
-[![e2e](https://github.com/antoniomperez/okfpm/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/antoniomperez/okfpm/actions/workflows/e2e.yml)
+[![integration](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/integration.yml)
+[![e2e](https://github.com/JumpToTheCloud/okfpm/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/JumpToTheCloud/okfpm/actions/workflows/e2e.yml)
 
 okfpm is a package manager for [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF) bundles. An OKF bundle is a folder of Markdown files with YAML frontmatter that documents data, metrics, policies and procedures for people and agents. okfpm validates bundles, publishes them to any OCI registry as deterministic artifacts, and installs them into the `.okf/` directory of a repository, pinned in a lock file.
 
@@ -66,7 +66,7 @@ Run `okfpm <command> --help` for the options of each command.
 
 ## Documentation
 
-Read the full documentation at <https://antoniomperez.github.io/okfpm/>. For Claude Code, the [okfpm plugin](https://github.com/antoniomperez/okfpm) installs, protects and shows the bundles of a repository.
+Read the full documentation at <https://jumptothecloud.github.io/okfpm/>. For Claude Code, the [okfpm plugin](https://github.com/JumpToTheCloud/okfpm) installs, protects and shows the bundles of a repository.
 
 ## License
 
