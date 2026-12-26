@@ -38,8 +38,7 @@
         "RELEASETAG": "dist/releasetag.txt",
         "RELEASE_TAG_PREFIX": "",
         "BUMP_PACKAGE": "commit-and-tag-version@^13",
-        "MAJOR": "1",
-        "PRERELEASE": "rc"
+        "MAJOR": "1"
       },
       "steps": [
         {
