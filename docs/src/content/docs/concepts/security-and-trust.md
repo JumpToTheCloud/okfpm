@@ -35,7 +35,7 @@ An OKF bundle is text that agents read and may act on, so installing one is like
 `cosign verify` checks that a bundle was signed by the workflow you expect. For the okfpm knowledge bundle, the signer is the release workflow of `JumpToTheCloud/okfpm` running on `main`:
 
 ```sh
-cosign verify ghcr.io/jumptothecloud/okfpm-knowledge:1.0.0-rc.1 \
+cosign verify ghcr.io/jumptothecloud/okfpm-knowledge:1.0.0 \
   --certificate-identity https://github.com/JumpToTheCloud/okfpm/.github/workflows/release.yml@refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

@@ -184,7 +184,7 @@ If your team uses Claude Code, the [okfpm plugin](../../guides/claude-code/) enf
 
 - **Editing an installed bundle.** The change disappears on the next install and never reaches the other repositories. Fix the source and publish a new version.
 - **Republishing a version.** Consumers pinned to `1.4.0` expect its content never to change. A moved tag shows up as an update in `outdated`, but a new version is clearer.
-- **Depending on a pre-release with a range.** Ranges such as `^1.0` ignore pre-releases. To try `1.0.0-rc.0`, add that exact tag.
+- **Depending on a pre-release with a range.** Ranges such as `^1.0` ignore pre-releases. To try one, add its exact tag.
 - **Publishing without a review.** Without `--require-reviewed`, nothing stops a draft written by an agent from reaching every repository. Turn it on in the publishing workflow.
 - **Skipping `verify` in CI.** Without it, a local edit to an installed bundle goes unnoticed until an agent acts on it.
 

@@ -20,16 +20,14 @@ okfpm init
 Try it with the bundle that documents okfpm itself, which is public:
 
 ```sh
-okfpm add ghcr.io/jumptothecloud/okfpm-knowledge:1.0.0-rc.0
+okfpm add ghcr.io/jumptothecloud/okfpm-knowledge:^1.0
 ```
 
 ```text
-+ okfpm-knowledge@1.0.0-rc.0
++ okfpm-knowledge@1.0.0
 ```
 
-The reference names a registry, a repository and a semver range or a tag. okfpm downloads the bundle into `.okf/okfpm-knowledge/`, pins the exact artifact in `.okf/okfpm.lock` and lists it in `.okf/index.md`, where agents start reading.
-
-This example uses an exact tag because `1.0.0-rc.0` is a pre-release, and ranges ignore pre-releases. For a stable bundle, depend on a range such as `^1.2`: okfpm resolves the newest tag that satisfies it.
+The reference names a registry, a repository and a semver range or a tag. okfpm resolves the newest release tag that satisfies `^1.0`, downloads the bundle into `.okf/okfpm-knowledge/`, pins the exact artifact in `.okf/okfpm.lock` and lists it in `.okf/index.md`, where agents start reading. `okfpm.yaml` keeps the range, so `okfpm update` can move to a newer `1.x` later.
 
 ## 3. Commit the project files
 
@@ -54,7 +52,7 @@ okfpm verify
 ```
 
 ```text
-okfpm-knowledge@1.0.0-rc.0 - okfpm knowledge
+okfpm-knowledge@1.0.0 - okfpm knowledge
 Every installed bundle is intact.
 ```
 
