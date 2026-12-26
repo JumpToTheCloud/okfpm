@@ -51,6 +51,18 @@ export class ManagedBlock {
     if (text.trim() === '') {
       return `${block}\n`;
     }
-    return `${text.replace(/\n*$/, '')}\n\n${block}\n`;
+    return `${this.withoutTrailingNewLines(text)}\n\n${block}\n`;
+  }
+
+  /**
+   * Removes the new lines at the end of a text in one pass, without a regular expression that a
+   * long run of new lines could make slow.
+   */
+  private withoutTrailingNewLines(text: string): string {
+    let end = text.length;
+    while (end > 0 && text[end - 1] === '\n') {
+      end -= 1;
+    }
+    return text.slice(0, end);
   }
 }
