@@ -1,7 +1,8 @@
 ---
-title: Consuming bundles
+title: Install and update OKF bundles
 description: Install, update, verify and list the OKF bundles a repository depends on.
 sidebar:
+  label: Consuming bundles
   order: 1
 ---
 

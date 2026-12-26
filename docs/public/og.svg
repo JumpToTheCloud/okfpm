@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17181c"/>
+  <rect x="80" y="96" width="72" height="8" fill="#a5b4fc"/>
+  <g font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+    <text x="76" y="252" font-size="136" font-weight="700" fill="#ffffff">okfpm</text>
+    <text x="80" y="336" font-size="44" fill="#d4d4d8">The package manager for</text>
+    <text x="80" y="394" font-size="44" fill="#d4d4d8">Open Knowledge Format bundles</text>
+  </g>
+  <rect x="80" y="466" width="1040" height="84" rx="10" fill="#26272d"/>
+  <text x="112" y="519" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="32" fill="#a5b4fc">$ okfpm add ghcr.io/acme/runbooks:^1.2</text>
+</svg>

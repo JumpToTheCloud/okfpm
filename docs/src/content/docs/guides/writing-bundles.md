@@ -1,7 +1,8 @@
 ---
-title: Writing bundles
+title: Write an OKF bundle for your repository
 description: Write a repository's own OKF bundle with okfpm init --author and the rules agents follow.
 sidebar:
+  label: Writing bundles
   order: 2
 ---
 

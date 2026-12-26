@@ -1,6 +1,8 @@
 ---
-title: OKF bundles
+title: What is an OKF bundle?
 description: What an Open Knowledge Format bundle is and how agents judge the knowledge in it.
+sidebar:
+  label: OKF bundles
 ---
 
 An [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF) bundle is a directory of Markdown files with YAML frontmatter that documents data assets, metrics, policies and procedures for people and agents. okfpm follows version 0.3 of the specification.

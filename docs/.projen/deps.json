@@ -61,6 +61,16 @@
       "type": "build"
     },
     {
+      "name": "starlight-blog",
+      "version": "^0.31",
+      "type": "build"
+    },
+    {
+      "name": "starlight-llms-txt",
+      "version": "^0.12",
+      "type": "build"
+    },
+    {
       "name": "typescript",
       "version": "~5.9.0",
       "type": "build"

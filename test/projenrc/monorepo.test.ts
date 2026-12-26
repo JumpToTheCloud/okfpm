@@ -424,6 +424,70 @@ describe('okfpm monorepo synthesis', () => {
       expect(config).not.toContain('cloudflareinsights');
     });
 
+    it('adds the social image, the Search Console tag and the blog on request', () => {
+      const site = MonorepoFixture.synth('1.4.0', {
+        googleSiteVerification: 'example-verification',
+        socialImage: 'og.png',
+        blogTitle: 'Blog',
+      });
+      const config = site.file('docs/astro.config.mjs') as string;
+      expect(config).toContain(
+        '{"property":"og:image","content":"https://example.github.io/okfpm/og.png"}'
+      );
+      expect(config).toContain(
+        '{"name":"google-site-verification","content":"example-verification"}'
+      );
+      expect(config).toContain('plugins: [starlightBlog({ title: "Blog" })],');
+      expect(site.file('docs/src/content.config.ts')).toContain(
+        'blogSchema(context)'
+      );
+    });
+
+    it('publishes llms.txt for AI agents on request', () => {
+      const site = MonorepoFixture.synth('1.4.0', {
+        blogTitle: 'Blog',
+        llmsTxt: true,
+      });
+      const config = site.file('docs/astro.config.mjs') as string;
+      expect(config).toContain(
+        "import starlightLlmsTxt from 'starlight-llms-txt';"
+      );
+      expect(config).toContain(
+        'plugins: [starlightBlog({ title: "Blog" }), starlightLlmsTxt()],'
+      );
+      expect(site.file('docs/package.json').devDependencies).toHaveProperty(
+        'starlight-llms-txt'
+      );
+    });
+
+    it('has no llms.txt unless asked for', () => {
+      expect(monorepo.file('docs/astro.config.mjs')).not.toContain(
+        'starlight-llms-txt'
+      );
+    });
+
+    it('has no blog unless it has a title', () => {
+      expect(monorepo.file('docs/astro.config.mjs')).not.toContain(
+        'starlight-blog'
+      );
+      expect(monorepo.file('docs/src/content.config.ts')).toContain(
+        'schema: docsSchema()'
+      );
+    });
+
+    it('serves the site from the root of its own domain', () => {
+      const site = MonorepoFixture.synth('1.4.0', {
+        basePath: '/',
+        socialImage: 'og.png',
+      });
+      expect(site.file('docs/astro.config.mjs')).toContain(
+        '"https://example.github.io/og.png"'
+      );
+      expect(
+        site.file('docs/.projen/tasks.json').tasks['site:build'].steps[1].exec
+      ).toBe('node lib/check-links-main.js dist /');
+    });
+
     it('serves one unversioned site under its base path', () => {
       const config = monorepo.file('docs/astro.config.mjs') as string;
       expect(config).toContain('base: "/okfpm",');

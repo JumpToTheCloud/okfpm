@@ -1,7 +1,8 @@
 ---
-title: Claude Code plugin
+title: Use OKF bundles in Claude Code
 description: Install the okfpm plugin for Claude Code, which keeps installed bundles read-only and shows them in a side panel.
 sidebar:
+  label: Claude Code plugin
   order: 4
 ---
 
