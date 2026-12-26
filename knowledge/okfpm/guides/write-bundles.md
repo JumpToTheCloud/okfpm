@@ -8,7 +8,7 @@ tags:
   - "validate"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/guides/writing-bundles/"
+    resource: "https://okfpm.dev/guides/writing-bundles/"
     title: "okfpm documentation: Writing bundles"
 generated:
   by: "claude-code/claude-opus-5-5"

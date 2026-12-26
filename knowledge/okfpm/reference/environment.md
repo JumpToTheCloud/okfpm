@@ -8,7 +8,7 @@ tags:
   - "cache"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/reference/environment/"
+    resource: "https://okfpm.dev/reference/environment/"
     title: "okfpm documentation: Environment variables"
 generated:
   by: "claude-code/claude-opus-5-5"

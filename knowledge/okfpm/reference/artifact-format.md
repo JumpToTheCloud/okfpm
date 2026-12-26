@@ -8,7 +8,7 @@ tags:
   - "digest"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/reference/artifact-format/"
+    resource: "https://okfpm.dev/reference/artifact-format/"
     title: "okfpm documentation: Artifact format"
 generated:
   by: "claude-code/claude-opus-5-5"

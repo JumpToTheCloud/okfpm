@@ -7,7 +7,7 @@ tags:
   - "getting-started"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/getting-started/install/"
+    resource: "https://okfpm.dev/getting-started/install/"
     title: "okfpm documentation: Install"
 generated:
   by: "claude-code/claude-opus-5-5"

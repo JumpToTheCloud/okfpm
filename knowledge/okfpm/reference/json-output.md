@@ -8,7 +8,7 @@ tags:
   - "contract"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/reference/json-output/"
+    resource: "https://okfpm.dev/reference/json-output/"
     title: "okfpm documentation: JSON output"
 generated:
   by: "claude-code/claude-opus-5-5"

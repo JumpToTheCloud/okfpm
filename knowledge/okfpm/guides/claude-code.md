@@ -8,7 +8,7 @@ tags:
   - "agents"
 sources:
   - id: "docs"
-    resource: "https://antoniomperez.github.io/okfpm/guides/claude-code/"
+    resource: "https://okfpm.dev/guides/claude-code/"
     title: "okfpm documentation: Claude Code plugin"
 generated:
   by: "claude-code/claude-opus-5-5"
@@ -19,7 +19,7 @@ verified:
 ---
 # Claude Code plugin
 
-Install it with `claude plugin marketplace add antoniomperez/okfpm` and `claude plugin install okfpm@okfpm`. It ships its own okfpm and does nothing outside repositories with `.okf/okfpm.yaml`.[^docs]
+Install it with `claude plugin marketplace add JumpToTheCloud/okfpm` and `claude plugin install okfpm@okfpm`. It ships its own okfpm and does nothing outside repositories with `.okf/okfpm.yaml`.[^docs]
 
 | When | What happens |
 |---|---|
