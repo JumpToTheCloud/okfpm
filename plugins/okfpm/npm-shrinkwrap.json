@@ -1,21 +1,21 @@
 {
   "name": "okfpm-claude-plugin",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "okfpm-claude-plugin",
-      "version": "1.0.0-rc.1",
+      "version": "1.0.0",
       "license": "Apache-2.0",
       "dependencies": {
-        "okfpm": "1.0.0-rc.1"
+        "okfpm": "1.0.0"
       }
     },
     "node_modules/okfpm": {
-      "version": "1.0.0-rc.1",
-      "resolved": "https://registry.npmjs.org/okfpm/-/okfpm-1.0.0-rc.1.tgz",
-      "integrity": "sha512-faAQw91mF/cFks6zCauSVNVUsLVs3SfS/uSWEfrSgm7pk+1YSGrcuj9O+z0WUBOtIYCLV8ZF4bwYBwvl8ZvPHQ==",
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/okfpm/-/okfpm-1.0.0.tgz",
+      "integrity": "sha512-dW7y06G3Q4is0M3xhnhrSFa2NKVCNRzCZYqQbRRwed+/eF2huo/h29c3xvGkAyOZzfSwECgVGw+30740wu4VWA==",
       "license": "Apache-2.0",
       "bin": {
         "okfpm": "assets/bin/okfpm.mjs"
