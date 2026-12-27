@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17181c"/>
+  <rect x="80" y="96" width="72" height="8" fill="#a5b4fc"/>
+  <g font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+    <text x="80" y="160" font-size="30" fill="#a5b4fc" font-weight="700">okfpm blog</text>
+    <text x="78" y="262" font-size="76" font-weight="700" fill="#ffffff">Why validate OKF bundles</text>
+    <text x="78" y="352" font-size="76" font-weight="700" fill="#ffffff">before agents read them</text>
+    <text x="80" y="420" font-size="34" fill="#d4d4d8">Knowledge for AI agents fails silently. Make it fail loudly.</text>
+  </g>
+  <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="26" fill="#a5b4fc">
+    <rect x="80" y="486" width="230" height="64" rx="10" fill="#26272d"/>
+    <text x="104" y="527">write</text>
+    <rect x="350" y="486" width="230" height="64" rx="10" fill="#26272d"/>
+    <text x="374" y="527">review</text>
+    <rect x="620" y="486" width="230" height="64" rx="10" fill="#26272d"/>
+    <text x="644" y="527">publish</text>
+    <rect x="890" y="486" width="230" height="64" rx="10" fill="#26272d"/>
+    <text x="914" y="527">install</text>
+  </g>
+  <g stroke="#71717a" stroke-width="3" fill="none">
+    <path d="M314 518 H344"/><path d="M336 510 L346 518 L336 526"/>
+    <path d="M584 518 H614"/><path d="M606 510 L616 518 L606 526"/>
+    <path d="M854 518 H884"/><path d="M876 510 L886 518 L876 526"/>
+  </g>
+</svg>
