@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17181c"/>
+  <rect x="80" y="96" width="72" height="8" fill="#a5b4fc"/>
+  <g font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+    <text x="80" y="160" font-size="30" fill="#a5b4fc" font-weight="700">okfpm blog</text>
+    <text x="78" y="262" font-size="76" font-weight="700" fill="#ffffff">OKF vs RAG</text>
+    <text x="80" y="330" font-size="40" fill="#d4d4d8">When a folder of Markdown beats a vector database,</text>
+    <text x="80" y="382" font-size="40" fill="#d4d4d8">and how to use both.</text>
+  </g>
+  <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="24">
+    <rect x="80" y="456" width="500" height="110" rx="10" fill="#26272d"/>
+    <text x="108" y="500" fill="#a5b4fc" font-weight="700">OKF</text>
+    <text x="108" y="542" fill="#d4d4d8">what we know, who reviewed it</text>
+    <rect x="620" y="456" width="500" height="110" rx="10" fill="#26272d"/>
+    <text x="648" y="500" fill="#a5b4fc" font-weight="700">RAG</text>
+    <text x="648" y="542" fill="#d4d4d8">which text looks similar</text>
+  </g>
+</svg>
