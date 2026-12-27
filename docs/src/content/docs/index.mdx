@@ -1,13 +1,13 @@
 ---
-title: 'okfpm: package manager for Open Knowledge Format (OKF)'
-description: A package manager for Open Knowledge Format (OKF) bundles. Validate, publish and install knowledge as OCI artifacts.
+title: 'okfpm: the OKF CLI and package manager for Open Knowledge Format'
+description: okfpm is an OKF CLI to validate, publish and install Open Knowledge Format bundles as OCI artifacts, pinned in a lock file and reviewed by people.
 template: splash
 head:
   - tag: title
-    content: 'okfpm: package manager for Open Knowledge Format (OKF)'
+    content: 'okfpm: the OKF CLI and package manager for Open Knowledge Format'
 hero:
   title: okfpm
-  tagline: A package manager for Open Knowledge Format bundles. Validate, publish and install knowledge as OCI artifacts, the way you already ship code.
+  tagline: The OKF CLI and package manager for Open Knowledge Format bundles. Validate, publish and install knowledge as OCI artifacts, the way you already ship code.
   actions:
     - text: Get started
       link: getting-started/install/
@@ -37,3 +37,18 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     installed bundles read-only.
   </Card>
 </CardGrid>
+
+## An OKF CLI for the whole bundle lifecycle
+
+okfpm is a command-line tool for [Open Knowledge Format (OKF)](concepts/okf-bundles/) bundles, the folders of Markdown files with YAML frontmatter that people and AI agents read. One CLI covers every step, from the repository that writes a bundle to every repository that uses it:
+
+```sh
+okfpm init --author wiki                       # declare the bundle this repository writes
+okfpm validate wiki --strict                   # check it against the OKF v0.3 rules
+okfpm push wiki ghcr.io/acme/wiki:1.4.0 --require-reviewed   # publish it once a person reviewed it
+okfpm add ghcr.io/acme/wiki:^1.4               # install it in another repository
+okfpm install --frozen-lockfile                # install exactly what the lock file pins
+okfpm verify                                   # check that nobody edited it
+```
+
+It is a single Node.js executable with no runtime dependencies, published on npm as `okfpm`, and commands such as `validate`, `install`, `verify` and `outdated` print JSON with `--json` for scripts and CI. Start with [Install the okfpm CLI](getting-started/install/), or read [every command](reference/cli/) in the CLI reference.
