@@ -29,7 +29,11 @@ class FakeHelpSource implements HelpSource {
 describe('CliReference', () => {
   it('renders one section per command from its --help, aliases included', async () => {
     const page = await new CliReference(new FakeHelpSource(), 'okfpm').render();
-    expect(page.startsWith('---\ntitle: CLI commands\n')).toBe(true);
+    expect(
+      page.startsWith(
+        "---\ntitle: 'OKF CLI reference: every okfpm command'\ndescription: Every command of okfpm, the OKF CLI, with its arguments and options.\nsidebar:\n  label: CLI commands\n---\n"
+      )
+    ).toBe(true);
     expect(page).toContain(CliReference.GENERATED_NOTICE);
     expect(page).toContain(
       '## `okfpm init`\n\nPrepare a project.\n\n```text\nUsage: okfpm init [options]\n\nOptions:\n  --author <directory...>  bundles written here\n```'
