@@ -43,8 +43,10 @@ export class CliReference {
     const commands = this.commands(overview);
     const lines = [
       '---',
-      'title: CLI commands',
-      `description: Every ${this.program} command with its arguments and options.`,
+      `title: 'OKF CLI reference: every ${this.program} command'`,
+      `description: Every command of ${this.program}, the OKF CLI, with its arguments and options.`,
+      'sidebar:',
+      '  label: CLI commands',
       '---',
       '',
       CliReference.GENERATED_NOTICE,
